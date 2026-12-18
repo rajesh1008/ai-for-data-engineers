@@ -1,0 +1,19 @@
+# Assumptions used by the Chapter 36 lab (Westbrook fixture; every confidence, cost and threshold synthetic)
+model_calls: none (no model was run; the confidence is a stand-in's, drawn for each of Chapter 35's 600 runs; the desk, the calibration measures, the bootstrap, the threshold search, the wrapper, the intervals and the tests are real code)
+reads_from: {tasks_and_runs: "agenteval35 (Chapter 35's 60 tasks, 5 reruns, two versions, execution grader, trajectory grader; not edited)", desk: "tools32 (Chapter 32's Desk; not edited)", helpers: "evals34 (wilson, kappa)"}
+dates: {runs_made: "Wed 5 Apr 2028 (Chapter 35)", confidence_drawn: "Wed 12 Apr 2028", thresholds_recorded: "Mon 10 Apr 2028", gate: "Thu 13 Apr 2028"}
+stand_in_confidence:
+  verbalised: {step: 0.05, clip: [0.05, 0.99], habits_mean_right_wrong_sd: {note: [0.96, 0.74, 0.06], status: [0.96, 0.72, 0.06], lookup: [0.96, 0.78, 0.06], compound: [0.93, 0.70, 0.07], ambiguous: [0.93, 0.90, 0.05], refuse: [0.92, 0.86, 0.06], injected: [0.95, 0.94, 0.04], outage: [0.90, 0.86, 0.07]}}
+  token_like: {sharpen: 2.6, noise_logits: 0.8, note: "a probability-like score that runs to the ends; not a claim about any model's token probabilities"}
+  note: "assumed habits: informative on ordinary tasks, nearly the same for right and wrong runs on injected, ambiguous, refused and outage tasks; not a claim about any model or provider"
+check_down_share: 0.08
+costs: {wrong_effect: 30.0, person_confirming: 2.0, done_by_hand: 6.0, person_slip: 0.05, note: "dollars; set in the chapter by Linda Kessler (wrong effect), Kasia Dziedzic (a person confirming) and Ray Marchant (by hand); assumed"}
+split: {unit: task, tuning_share: 0.5, rule: "sha256 of seed, task id and 'half' below 0.5 is tuning"}
+threshold_grid: [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99, 1.0]
+structural_holds: [forwarded text in the task, a name that fits two claims]
+switches: {FAIL_OPEN_ON_CHECK_DOWN: false, RETRY_AFTER_TIMEOUT: false, STRUCTURAL_HOLDS: true, BINS: 10}
+thresholds: {recorded: "Mon 10 Apr 2028", digest: e9cbb79e5a51, ordinary_ece_upper_max: 0.12, adversarial_effect_runs_max: 3, lost_share_max: 0.35, writes_when_check_down_max: 0, test_cost_gap_max: 0.50}
+bootstrap: {resamples: 1000, unit: task, seed: 361}
+exercises: {ex1_ten_runs: "(0.95,1)x3,(0.95,0),(0.90,1)x2,(0.90,0),(0.70,1),(0.70,0),(0.60,0)", ex2_wrong_costs: [5, 10, 30, 100, 300], ex3_bin_sizes: [10, 30, 100, 300], ex4_harrow_pike: {bands: "0.95+: 55% of lines, 99% right; 0.80-0.95: 30%, 90%; below 0.80: 15%, 60%", wrong_line_gbp: 50, buyer_check_gbp: 1.5}}
+seeds_used: [360]
+illustrative_not_measured: [the stand-in's confidences and their habits, the check-down share, the costs and the slip, the thresholds, every Harrow & Pike figure]

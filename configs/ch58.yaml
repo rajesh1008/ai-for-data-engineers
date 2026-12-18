@@ -1,0 +1,9 @@
+# Assumptions used by the Chapter 58 lab (Westbrook Logistics, 23 August 2029; no model, warehouse, billing API or vendor is called; no real firm, person or vendor is described; every vendor score, cost, audit control, incident, SLA credit and candidate score below is assumed, not measured)
+model_calls: none (all five tables and register line 78 are deterministic Python)
+sources_read: "2026-12-18 for this book (research/sources-ch58/); the story is set on 23 August 2029, one week after Chapter 57's roadmap review"
+reads_from: {earlier: "roadmap57 (register57, 77 lines, head 9044505ae81f, ledger, scenario_table), gates37 (digest, entry_hash); none edited"}
+module: {table58: "five-table evaluator: vendor bake-off scorecard with hard-floor vetoes; CFO review pack and 1-year commitment sensitivity; external audit access-tier matrix; customer SLA vs upstream cloud availability SLA; structured FDE hiring panel with rater-spread calibration and floor veto; register line 78", lab: ch58, exercises: ch58_exercises}
+dates: {review: 2029-08-23}
+seeds_used: "580 (table58) in digest payload; no random draw"
+exercises: {"58.1": "Alder & Finch: bake-off winner flips when review-rework cost is omitted", "58.2": "Brampton Freight: 1-year commitment loses money under 35% demand drop", "58.3": "Cromwell Marine: silent freshness/accuracy breach under 100% API uptime", "58.4": "Dunmore Logistics: high-composite candidates blocked by rater drift and floor veto"}
+verified_vs_illustrative: {verified: "every vendor score, veto, commitment sensitivity row, audit score, SLA credit, hiring decision and register line 78 hash in qa/ch58_lab_output.txt and qa/ch58_exercises_output.txt follows from the code and assumptions", illustrative: "the three synthetic vendors, three candidates, two monthly incidents and four exercise firm names are narrative"}

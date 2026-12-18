@@ -1,0 +1,14 @@
+# Assumptions used by the Chapter 15 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (OCR, layout and the multimodal-model path are stand-ins; the classifier is a small naive Bayes written for the chapter)
+corpus: {files: 600, seed: 151, mix_email_portal_scanner_fax: [0.34, 0.22, 0.30, 0.14], page: "US Letter, 612 x 792 points, boxes top-left origin", documents_per_file: "1 to 5 (45% single)", classes: 8, variants: "three printed titles per class (62/26/12); rules know the first"}
+page_kinds: {email: {born_digital: 0.62, scan_text_layer: 0.12, image_only: 0.26}, portal: {born_digital: 0.90, image_only: 0.10}, scanner: {scan_text_layer: 0.55, image_only: 0.45}, fax: {image_only: 1.0}}
+quality: {dpi_scanner: "300/200/150 at 55/32/13", dpi_fax: "196 (fine) 45%, 98 (standard) 55%", skew_sd_degrees: "0.9 scanner, 1.4 fax, clipped at 4", low_contrast_share: "12% (30% fax)", stamp_share: "18% of non-email scans", upside_down_share: "3% of scanned pages"}
+stand_in_ocr: {word_error: "0.012 + 0.10*dpi_f + 0.07*skew_f + 0.12*contrast_f (plus 0.30 handwriting, 0.25 stamp)", confidence_correct: "0.96 - 0.1*e, sd 0.03", confidence_wrong: "0.55 - 0.5*e, sd 0.12", confident_error_share: "30% of wrong words with digits, 10% of the rest (assumed, after the digit-misread finding of R412)", mfp_firmware_layer: "1.4 x error, 6% empty, 8% junk, no confidences"}
+classifier: {train: "500 files, seed 201", model: "multinomial naive Bayes, add-one smoothing, words with number-like tokens collapsed", rules: "title within edit distance 1 on the first 3 lines, page marker, blank", threshold: 0.90}
+new_customer: {files: 200, seed: 301, forms: "new title, four lines, identifier and a page marker only"}
+provenance: {candidates: 400, seed: 153, planted: "5% no locator, 3% wrong page, 4% wrong line, 3% rewritten value", second_engine: standin-v2}
+intake: {arrivals_seed: 152, resend_rate: 0.07, exact_share: 0.6, hamming_bound: 6, rescan_page_share: 0.34, common_identifier_df: 3}
+routing: {vlm_if: "handwriting region found or mean confidence below 0.70", page_image_tokens: "ceil(w/28)*ceil(h/28) after resizing to 1,568 px and 1,568 tokens (R068)", scan_size_px: "2550 x 3300"}
+volumes: {westbrook_docs_a_month: 120000, harrow_docs_a_month: 22000, saltmarsh_docs_a_month: 900, review_seconds_a_page: 45}
+harrow: {mix_email_portal_scanner_fax: [0.25, 0.70, 0.05, 0.0], files: 300, seed: 161}
+saltmarsh: {mix_email_portal_scanner_fax: [0.80, 0.0, 0.20, 0.0], files: 300, seed: 161}

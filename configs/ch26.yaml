@@ -1,0 +1,16 @@
+# Assumptions used by the Chapter 26 lab (Westbrook fixture; every note, claim line, query and number synthetic)
+model_calls: none (no model and no search engine was run; vectors are the Chapter 25 stand-ins, v1 and v2)
+notes: {source: "vectors.make_notes (Chapter 25, seed 250)", rows: 3000}
+claim_lines: {function: make_claim_lines, seed: 260, reason_code_filled: 0.45, reason_code_wrong_share: 0.07, columns: [id, wh, reason, day, po], day_range: "0 to 179", note: "the share filled and the error rate are assumptions chosen for the lesson, not measurements"}
+slices:
+  A: {source: "vectors.make_queries (Chapter 25)", rows: 100, relevant: "the 60 notes of the query's cell (topic at warehouse)", headline: "precision@10; precision at R=60 reported"}
+  B: {function: topic_queries, rows: 40, wordings: "one plain and three other wordings for each of 10 topics", relevant: "all 300 notes of the topic", headline: "precision@100, empty places scored as misses"}
+  C: {function: id_queries, seed: 262, rows: 100, relevant: "every note carrying the purchase-order number (8 numbers repeat)", headline: "first result relevant"}
+bm25: {k1: 1.2, b: 0.75, idf: "ln(1 + (N - df + 0.5)/(df + 0.5)), Lucene form", analyser: "lower-case runs of [a-z0-9-]", stop_words: none}
+vector: {finder: "exact cosine over unit vectors (Chapter 25)", model_in_hybrid: ngram-v2, note: "v2 stands in for a trained model; it is a stand-in, not one"}
+structured: {glossary: "plain name and first other wording of each reason code", rule: "a query that states no reason (or a purchase-order number) returns nothing", order: "newest first"}
+fusion: {rule: "reciprocal rank fusion, score = sum 1/(k + rank)", k: 60, window: 100, ties: "smaller note index first"}
+context: {token_count: "words and punctuation marks, a stand-in for a tokeniser", per_passage_overhead_tokens: 12, dedupe: "same text after removing PO number and door", orders: [rank, ends, date]}
+gate: {max_drop_per_slice: 0.02, baseline: "hybrid (bm25 + v2, RRF k 60, window 100)"}
+exercises: {bootstrap_seed: 263, resamples: 1000, interval: "2.5th to 97.5th percentile"}
+seeds_used: [260, 262, 263]

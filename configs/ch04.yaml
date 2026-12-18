@@ -1,0 +1,18 @@
+# Assumptions used by the Chapter 4 lab (Westbrook fixtures; every value synthetic unless marked)
+as_of: 2026-04-24
+stand_in:
+  note: every model answer in the Chapter 4 lab and exercises comes from a deterministic stand-in in phase2.py, not a real model
+inputs:
+  carrier_contracts: {contracts: 4, questions: 20, configurations: [A MSA only required, B all documents required, C all documents latest-wins nullable]}
+  nightly_run_logs: {failed_runs: 20, seed: 11, summariser_window_lines: 200}
+  dock_photographs: {photos: 20, answers: 40, short_loads: 2}
+  analytics_query_logs: {logged_queries: 12, questions: 20, warehouse_seed: 5, legacy_last_load: 2026-04-08, similarity_floor: [0.0, 0.30]}
+  invoice_dispute_emails: {emails: 20, answers: 80, injected_instruction: EM-18}
+checks:
+  contracts: [contract register, TMS rate master (money fields only), person when silent]
+  logs: [upstream status and arrival, scheduler exit code, known signatures over the full log]
+  photos: [WMS pallet count, claims team for any damage flag]
+  query_logs: [governed catalogue, table freshness, on-time from the governed view]
+  emails: [billing lookup, grounding check (amount quoted in the email), AR analyst for every verdict]
+brightline_claims_percent: {contracts: 97, logs: 92, photos: 95, query_logs: 89, emails: 94}   # other customers' figures, synthetic
+monthly_volumes_illustrative: {contract_questions: 40, failed_runs: 600, photos: 9000, analyst_questions: 1200, dispute_emails: 700}

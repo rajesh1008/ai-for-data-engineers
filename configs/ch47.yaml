@@ -1,0 +1,17 @@
+# Assumptions used by the Chapter 47 lab (Westbrook fixture; nothing is deployed and no real vendor is scored; the vendor, its catalogue, every supplier, effort figure, date and exercise figure below is assumed, not measured)
+model_calls: none (the holdings, the three options, the exit test, the exit cost, the layers and suppliers, the protocol check, the ownership gate and the register are real code over synthetic fixtures)
+sources_read: "2026-12-05 for this book (research/sources-ch47/ and research/sources-b01/ for R850, R878 to R880, R884, R885); the story is set in August and September 2028"
+reads_from: {earlier: "never46 (LINES, surfaces, scan, ALLOW_M5, register46, X), ontology28 (OBJECT_TYPES, LINK_TYPES, ACTIONS), sqlgov (METRICS), tools32 (TOOLS), evals34 (golden, set_digest), incident43 (traffic, hhmm), release40 (start_minute), gates37 (digest, entry_hash, append_event, verify_chain); none edited"}
+module: {exit47: "holdings, components per line, three options, exit test, exit cost, layers, concentration, protocol drift, ownership gate and register lines 49 to 51", lab: ch47, exercises: ch47_exercises}
+options: {build: "Westbrook builds and runs everything", buy: "the vendor's offer as made: its platform replaces the desk and serves the ontology's actions through its own server", contracts: "a bought runtime behind owned contracts: the runtime proposes; Westbrook's host decides and records"}
+placement: "holder and form (open, export, none) for definitions, policy, logs, keys, golden set, memory and runtime under each option: assumed"
+vendor: {extension_fields: [criteria, owner], default_tools: 8, trace_export: "no review events on the offer", credentials_vendor_holds_on_offer: 4, memory_columns_exported_on_offer: 1, mcp_features: "sessions, initialize, HTTP+SSE, logging, tools"}
+cutover: {day: 2028-08-04, at: "16:00", review_minutes: 60}
+effort_person_days: {definition: 1.0, criterion: 0.5, line: 3.0, credential: 0.5, in_flight: 0.25, memory_column: 2.0, parallel_run: 10.0}
+layers: "ten layers, their suppliers (Warehouse W, Supplier P, Supplier Q, Vendor V, Provider M, carriers) and open exits are assumed; the merger of P and Q is hypothetical"
+mcp_changes: "from R880 (specification 2026-07-28 changelog): sessions and initialize removed; HTTP+SSE, Roots, Sampling and Logging deprecated"
+policy: {option: contracts, retest_every_days: 180, exit_owner: "Erik Lundgren", commercial_owner: "Martin Hollings", memory: "off in shadow; if enabled, Table 27.3's five columns"}
+register: {opened: 2028-08-28, allowed: "2028-08-31 by Linda Kessler, Martin Hollings concurring", recorded: 2028-09-01, lines: "49 to 51"}
+exercises: {"47.1": "Saltmarsh Freight: twelve templates, five with vendor-only fields; two lines from Exercise 46.1; one credential", "47.2": "Harrow & Pike: twenty metrics, six with filters only in the vendor's extension, three read by the Pantry assistant", "47.3": "a components maker: eight layers; two suppliers merge", "47.4": "six actions in flight at a runtime handover"}
+seeds_used: [430 (Chapter 43's traffic), 340 (Chapter 34's golden set)]
+verified_vs_illustrative: {verified: "every count, digest, cost total and date in qa/ch47_lab_output.txt and qa/ch47_exercises_output.txt follows from the code and the fixtures", illustrative: "the vendor's offer, its catalogue and extension fields, the placement table, the effort figures, the suppliers and the exercise companies are assumptions"}

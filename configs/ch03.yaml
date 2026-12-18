@@ -1,0 +1,21 @@
+# Assumptions used by the Chapter 3 lab (Westbrook fixtures; every value synthetic unless marked)
+as_of: 2026-04-14
+tokens:
+  kit_bpe_merges: 300                 # trained on lm.training_texts(), seed 7
+  real_tokeniser: tiktoken 0.14.0 o200k_base and cl100k_base (optional run; real tokeniser, not a model)
+stand_in:
+  note: every model output in the Chapter 3 lab and exercises comes from lm.StandInReader, not a real model
+  sampling_seed: 3
+  samples_per_setting: 1000
+pilot_ledger:
+  documents: {proof_of_delivery: 1000, bill_of_lading: 1000}
+  seed: 3
+  visual_tokens_per_page: 1496        # 2550 x 3300 px scan on the standard image tier (R068 rule)
+prices_usd_per_million_tokens:        # published list prices read 2026-11-28 (R066, R067); tier names are the book's
+  top_tier: {input: 8.00, output: 40.00, cached: 0.40}
+  middle_tier: {input: 2.00, output: 10.00, cached: 0.10}   # the pilot card
+  small_tier: {input: 0.10, output: 0.50, cached: 0.01}
+  batch_multiplier: 0.5
+context:
+  window_tokens: 200000               # 1,000,000 on current long-context models (R060)
+  mode: fail_closed

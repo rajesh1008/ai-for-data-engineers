@@ -1,0 +1,10 @@
+# Assumptions used by the Chapter 19 lab (Westbrook fixture; every person, message, recording and photograph synthetic)
+model_calls: none (no language model, speech recogniser, face detector or damage classifier was run; stand-ins in mailthreads.py, voicenotes.py, dockphotos.py)
+email: {orders: {n: 5000, seed: 190}, threads: 240, seed: 191, rates: {generic_subject: 0.45, drop_headers: 0.12, quote: 0.85, relay_dupe: 0.04, typo: 0.07, correction: 0.30, forward: 0.15, attach: 0.60, names_driver: 0.10}, methods: ["headers", "subject", "headers then subject", "headers + subject + order ref"]}
+voice: {drivers: "PEOPLE[60:84] (24)", notes: 300, seed: 192, transcriber: {code: asr-standin-v1, seed: 193, v2_noise_scale: 0.6}, evidence_pad_ms: 250, confidence_gate: 0.70}
+photos: {devices: 14, no_zone: [D10, D11, D12, D13], utc_clock: D13, slow: {D14: "47 min"}, gps: "D01-D06", seed: 194, placement_window_min: 15, seal_lead_min: 3.5, rates: {loaders: [0.6, 0.3, 0.1], in_load: 0.5, driver: 0.06, frontal: 0.6, large: 0.5, damage: 0.07, crop: 0.08, missing: 0.04, burst: 0.05, dark: 0.06, false_face: 0.03}}
+faces: {detector_recall: {large_frontal: 0.98, small_frontal: 0.90, large_profile: 0.80, small_profile: 0.60}, seed: 195, box_jitter: "15% of width", damage_flag: {recall: 0.90, false_rate: 0.05, seed: 196}}
+policies: {A: "whole photo", B: "solid boxes, no pad", C: "solid boxes, pad 40", D: "crop to load + solid boxes, pad 40 (Carmen's choice)", E: "crop to load + blur, pad 40 (ruled out: reversible)"}
+provenance: "Chapter 18 versions.py ProvStore over all three channels"
+money: {messages_a_month: 6000, notes_a_month: 2400, photos_a_month: 9000, note: "assumed, derived not pinned"}
+dates: {opening: 2026-12-14, gate: 2026-12-18}

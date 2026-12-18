@@ -1,0 +1,11 @@
+# Assumptions used by the Chapter 12 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (draft_model is a rule-based stand-in for a model asked to draft a semantic model from a schema)
+fixture_day: {replays: "Chapter 10's estimate day (12 August, seed 12, 900 loads) as Tuesday 6 October 2026", arrivals: "contracts.actual_arrivals (seed 25)"}
+customers: {Pellham Foods_share_of_loads: 0.55, seed: 120}
+purchase_orders: {loads_per_order_weights: {1: 65, 2: 22, 3: 9, 4: 4}, cases_per_link: [40, 600], price_per_case_usd: [28, 64], seed: 121, every_load_carries_an_order: true}
+q02_contacts: {Pellham Foods: 28, Halvorsen Home: 22, source: "qa/ch07_lab_output.txt", ask_by_order_share: {Pellham Foods: 0.75, Halvorsen Home: 0.40}, seed: 122}
+q02_rules: {asked_at: "120 minutes before the first of the order's loads reached the gate", within_min: 30, window_if_estimate_beyond_min: 150, prairie_express: declined, load_grain_answer: "first linked load (the first row of the join)"}
+october_validation: {day: "Wednesday 7 October 2026", estimate_seed: 13, arrival_seed: 26}
+harrow: {orders: "feeds.harrow_orders (seed 19, 61,500; Exercise 9.4's day)", tax: 0.06875, promotions: {one: 0.30, two: 0.08, seed: 124}, pantry_60: "hand classification (fixture), not computed"}
+saltmarsh: {consignments: 1200, split_share: 0.07, stop_failure: 0.03, seed: 125}
+proposals: {added_in: "revision B12 (run 66)", module: propose12.py, agent: "rule-based stand-in; reads saved SQL and the catalogue, not rows", query_log: ["Q-0917-03 loads by carrier", "Q-0922-11 order value by carrier through the bridge", "Q-0924-02 on-time share by customer"], owners: {load: "Erik Lundgren", purchase_order: "Ray Marchant"}, no_owner: {on_time_share_by_customer: "on-time not agreed per customer (Q05)"}, digest: "sha256 of canonical JSON, first 12 hex"}

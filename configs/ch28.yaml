@@ -1,0 +1,19 @@
+# Assumptions used by the Chapter 28 lab (Westbrook fixture; every carrier, customer, site, load, claim and note synthetic)
+model_calls: none (no model, graph engine or linkage library was run; the scorer, graph and shape check are plain Python and the search is Chapter 26's hybrid over the Chapter 25 v2 stand-in vectors)
+world: {function: make_world, seed: 280, carriers: 60, customers: 40, sites: 8, loads: 1500, orders: 1493, claims: 150, notes: 1650, records: 433, planted: "Prairie Express (CAR-015) and Prairie Haul (CAR-016); Gateway Freight (CAR-059); three pairs of carriers sharing a dispatch phone (carriers 3/4, 7/8, 19/20, all in the held-out half)"}
+record_fields: {tms: "name (upper case), MC present 90%, phone present 70%", contract: "legal name, MC, home city, phone present 80%", ratecon: "dispatcher string, MC present 85% of which 3% mistyped, city present 80%, phone present 90%", note: "handler spelling, name only"}
+split: {half_a: "carriers whose (id-1)//2 is even, used to fit m, u and the prior", half_b: "the other carriers, held out and scored", prior_pairs: "all pairs of half A (not only the pairs the blocks propose; see Try It 1)"}
+blocking: "first four letters of the normalised name, or the same MC number, or the same phone"
+name_levels: {exact: "normalised strings equal", close: "Jaro-Winkler >= 0.92", near: ">= 0.85", far: "below 0.85"}
+thresholds: {upper: 0.99, lower: 0.5, note: "choices for the lesson; Exercise 28.1 sweeps the upper one"}
+reviewer: "perfect (answers from the truth); a real reviewer is slower and wrong sometimes"
+keymap: {function: make_keymap, seed: 281, shares: "every TMS and contract name, 50% of rate-confirmation strings, 15% of handler spellings (assumptions)"}
+questions: {function: make_questions, seed: 282, per_kind: 60, kinds: "one table, one alias, two hops, three hops", window_days: 7, hybrid_reads: "1, 20, 10 and 10 notes; the reading is an oracle"}
+retrieval_pairs: {function: make_pairs, seed: 283, rows: 60, truth: "notes of one carrier, site and issue, at least three", score: "precision at three"}
+defects: {function: plant_defects, seed: 285, second_carrier: 5, wrong_class: 3, dangling: 4}
+exercises: {new_strings: {seed: 286, per_week: 6, note: "assumed rate"}, weeks: [1, 4, 13, 26]}
+seeds_used: [280, 281, 282, 283, 285, 286]
+# Added in revision B03 (run 48, 4 Dec 2026): westbrook_kit/ontology28.py, pinned in qa/ch28_ontology_output.txt
+ontology: {module: ontology28, today: "2027-10-11 (the replayed Monday)", object_types: "Order, Load, Claim, Carrier, Customer, Site (the graph's six classes; Carrier and Customer backed by the section 6 clusters)", link_types: "PLACED_BY, FOR_ORDER, CARRIED_BY, AT_SITE, ON_LOAD", actions: "hold_load, open_claim, change_promised_date", handler_limit: 2500, hold_days: 3, move_days: 14, load_status: "planned after today, in transit on today, delivered before", promised_date: "load day plus 1 to 3 days (sha256 of the order id)", requests: {seed: 287, n: 30, note: "the mix of good and bad requests and the assistant's share (one in ten) are assumptions"}, writes: "none: applied actions append to an in-memory writeback list"}
+model_matching: {model_calls: none, prices_per_million_input_tokens: {small: 0.15, large: 2.50}, tokens: {pair: 160, select_base: 120, per_candidate: 45}, anchor: "the record from the less trusted system (tms, contract, ratecon, note in that order)", note: "illustrative prices and token counts, not quotes from any vendor; no accuracy is claimed for any model"}
+seeds_used_b03: [287]

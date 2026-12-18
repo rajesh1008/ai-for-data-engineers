@@ -1,0 +1,11 @@
+# Assumptions used by the Chapter 56 lab (Westbrook Logistics, 2 August 2029; no model was called, no OpenTelemetry collector, C4 tool or Mermaid renderer was run, no real firm, person or vendor is described; every component, owner, edge, event name and date below is assumed, not measured)
+model_calls: none (the drawing is data; the checks, the replay and the register line are deterministic Python)
+sources_read: "2026-12-11 for this book (research/sources-ch56/); the story is set in July and August 2029"
+reads_from: {earlier: "board55 (OWNERS, register55), ontology28 (ACTIONS), gates37 (digest, entry_hash); none edited"}
+module: {system56: "twelve components with layer, owner and declared audit events; eighteen edges; write paths; four checks; a hash-chained replay of a five-step sequence; a Mermaid flowchart; register line 76", lab: ch56, exercises: ch56_exercises}
+dates: {board: 2029-08-02}
+components: "sources, contracts, lakehouse, lineage, freshness, figure_page, board_pack, agent, memory_store, action_layer, audit_log, register; owners are Chapter 55's identifiers, the AI programme, operations and internal audit"
+sequence: "analyst asks the agent; the agent reads and writes the memory store; the agent requests hold_load; the action layer applies it; each step appends one audit event with a hash chain"
+seeds_used: "560 (system56) as the gate-line seed; no random draw"
+exercises: {"56.1": "Harrow & Pike: remove the lineage component but keep its edges", "56.2": "Saltmarsh Freight: a notifier with no declared events", "56.3": "Calder Mutual: a team that owns three boxes (reasoned, not coded)", "56.4": "Penrose Cloud: a third write path the check does not know"}
+verified_vs_illustrative: {verified: "every count, owner, edge, write path, replay hash and register line in qa/ch56_lab_output.txt and qa/ch56_exercises_output.txt follows from the code and the assumptions", illustrative: "section 6 of the lab (a defective drawing), the 24 July incident, the three other-firm sketches and the memory.rescope event are narrative"}

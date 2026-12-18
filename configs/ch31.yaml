@@ -1,0 +1,18 @@
+# Assumptions used by the Chapter 31 lab (Westbrook fixture; every feed, batch, row count, carrier, person and sum synthetic)
+model_calls: none (no model was run; the monitors, gate, log, recall list, correction and review are real code, the history is a seeded simulation)
+history: {function: autopsy31.history, reads: "fresh30 source re-executed with D0 = 2027-12-01 and DAYS = 62, so fresh30 and the Chapter 30 pins are untouched", seed: 310, days: 62, feeds: [orders, loads, claims, notes]}
+incidents: [loads stall 11-14 Dec 2027 (cause: replica, Chapter 30's), loads stall 3-11 Jan 2028 (cause: checkpoint, nine days)]
+stall: "every batch arrives on time with the usual rows; its newest event is the one the last good batch held; the first correct batch lands 12 Jan 02:42"
+cause: "assumed: the extract's checkpoint stopped moving after a year-end configuration change; the fixture plants only the effect"
+carriers: {count: 12, loads: 4541, from: "2027-11-10", to: "2028-01-31", seed: 312, miles_per_load: 640, rule: "on time if delivered by the promise; open and past the promise counts as late; fortnight window"}
+products: {dashboard: "daily 07:00, reads scorecard", pack: "Monday 08:00, reads scorecard", weekly_report: "Tuesday 10:00, reads scorecard", claims_desk: "assistant with the Chapter 30 gate (tables read from EXPLAIN QUERY PLAN)"}
+contract_terms: {service_level: 0.85, notice_rule: "under the level in two reports running", holdback: 0.02, holdback_base: "the fortnight's freight bill at an assumed 640 miles a load"}
+people: {owner_of_loads: "Ray Marchant, on leave 3 to 14 Jan 2028, flags to a shared mailbox", others: [Erik Lundgren, Kasia Dziedzic, Tomás Reyes, Linda Kessler, Martin Hollings, Chidi Abara]}
+monitors_in_place: "Chapter 30 contract and five monitors and the scorecard watermark monitor, live 20 Dec 2027; gate on the assistant only"
+new_controls: {extract_lag: "newest batch's watermark against the newest event at the source, limit 6 hours, every 30 minutes", replica_lag: "source replica against the primary, flags from 1 hour after the replica stops"}
+gate_variants: ["assistant only (as it happened)", "every path that reads the scorecard, reading its inputs' flags", "every path, reading only the scorecard's own flag"]
+response_routes: ["found by a carrier (as it was)", "mailbox, deputy reads at 09:00", "mailbox, deputy reads Tuesday 09:00", "page at the warning, 30-minute reply", "page from the extract-lag monitor"]
+asks: {function: fresh30.make_asks, seed: 311, per_day: 8}
+exercises: {ex1_ages_days: [0, 1, 2, 3, 5, 7, 9, 12], ex2_routes: 5, ex3_notices: "the five carriers noticed on 11 Jan", ex4_candidates: 4}
+seeds_used: [310, 311, 312]
+illustrative_not_measured: [cause, leave, mailbox, product schedules, service level, withholding, haul, carrier on-time probabilities, money]

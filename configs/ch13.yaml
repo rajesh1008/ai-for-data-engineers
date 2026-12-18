@@ -1,0 +1,13 @@
+# Assumptions used by the Chapter 13 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (ops_assistant is a rule-based stand-in for a model asked to suggest actions during an incident)
+fixture_day: {replays: "Chapter 12's order day (Chapter 10's estimate day, seed 12; orders seed 121) as Monday 19 October 2026"}
+plan_changes: {count: 46, window: "05:30 to 15:30 CDT", seed: 131, first: "07:40, 200 cases of H-58101 from PF-745 to PF-451"}
+order_contacts: {count: 80, window: "08:00 to 17:00 CDT", seed: 132, first: "09:15, H-58101"}
+bridge_builds: {build_minutes: 4, nightly: "02:00", hourly: "hh:05", on_change: {debounce_min: 5, max_wait_min: 10}}
+gate: {chapter_12_rule: "bridge under a day old", chapter_13_rule: "no change to the asked order pending more than 15 minutes"}
+retry_storm: {night: "Wednesday 14 October 2026", jobs: 140, start: "02:00 to 02:01", run_seconds: [120, 360], connections: 24, replica_down: "02:12 to 02:31", fixed: "3 retries, 300 s apart", backoff: {base_s: 60, cap_s: 960, jitter: full, give_up: "03:30"}, seed: 133}
+bridge_write: {first_attempt_fails_after_rows: 812, rows: 1272}
+alert_runs: {days: "1 to 20 October", none_on: [4, 11, 18], failed: [8, 14], running: [20]}
+alert_backfill: {window: "12 to 16 October", correction: "Kestrel Freight's file of 20 October: -25 to +25 minutes per load and day", estimate_seeds: "1300 + day"}
+harrow: {nights: 30, steps: {orders_raw: 50, refunds_raw: 25, orders_revenue: 70, finance_extract: 35, pantry_index: 30}, clock_starts: ["01:00", "02:15", "02:55", "04:25", "05:15"], late_export: "one night in six, 40 to 110 min", seed: 136, revenue_backfill: {days: 7, rows_per_day: 2000, seed: 135}}
+saltmarsh: {days: 30, laptop_asleep_share: 0.13, seed: 136}

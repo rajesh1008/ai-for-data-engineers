@@ -1,0 +1,18 @@
+# Assumptions used by the Chapter 30 lab (Westbrook fixture; every feed, batch, row count and incident synthetic)
+model_calls: none (no model was run; the monitors, replay, gate and result checks are real code, the history is a seeded simulation)
+history: {function: fresh30.make_history, seed: 300, days: 91, from: "2027-09-01", feeds: [orders, loads, claims, notes], batch: "one a day; a batch carries the events of the day before; watermark is the newest event time in the batch"}
+feeds: {orders: {due: "03:00", rows_tuesday: 1400, noise: 0.04}, loads: {due: "03:00", rows_tuesday: 1100, noise: 0.05}, claims: {due: "04:00", rows_tuesday: 90, noise: 0.12}, notes: {due: "04:30", rows_tuesday: 1200, noise: 0.06}}
+arrival: {jitter_minutes: "gauss(-10, 12)", slow_batches: "4% of batches add 30 to 70 minutes (benign)", seed: 300}
+holiday: {"2027-11-25": 0.55, "2027-11-26": 0.8, note: "Thanksgiving; the calendar given to the monitor is exactly the factor used to generate the data"}
+incidents: [loads late 14 Sep (210 min), orders partial 23 Sep (0.42), claims late 28 Sep (130 min), loads late 5 Oct (95 min), claims missing 12 Oct (job failed), notes empty 14 Oct, loads stall 19-22 Oct (rows normal, watermark frozen), orders duplicate 27 Oct (x2), claims null_drift 2-4 Nov (null rate 0.18), orders partial 9 Nov (0.55), loads late 16 Nov (540 min), notes stall 17-18 Nov]
+breach_interval: "from the due time of the first affected batch to the arrival of the first correct batch (late: to its own arrival); corrections arrive with the next night's batch"
+monitors: {status: "last expected run failed", arrival: "no successful batch grace minutes after the due time (warn), late_error 240 minutes (error)", watermark: "hours since the newest event time of the latest good batch, warn above wm_warn, error above wm_error", volume: "rows against the median of the last four same-weekday batches (times the calendar factor), warn beyond band, error beyond twice the band", nulls: "null rate above 3x the median of the last 14 batches and above 0.02 (error)"}
+check_interval_minutes: 30
+replay: {train_days: 61, grids: {grace: [15, 30, 45, 60, 75, 90, 120, 180], wm_warn_hours: [26, 27, 28, 29, 30, 32, 34, 36], band: [0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60]}, rule: "the smallest setting with no false episode in the training days; wm_error = wm_warn + 6", chosen: {grace: 45, wm_warn: 30, bands: {orders: 0.15, loads: 0.15, claims: 0.40, notes: 0.20}}}
+derived_table: {name: scorecard, build: "daily 06:00 from loads and claims, always a success, watermark = older upstream watermark when it ran", promise: "current by 10:00", contract: {grace: 75, wm_warn: 33, wm_error: 42}}
+asks: {function: make_asks, seed: 301, per_day: 8, window: "08:00 to 18:00", kinds: {claim_count: 0.35, claim_value: 0.20, late_loads: 0.20, avg_weight_kg: 0.10, note_lookup: 0.15}, total: 728}
+arms: [ungated, status, arrival, contract]
+gate: {action: "block if any table read is at error, label if at warning, otherwise serve", tables_read: "from EXPLAIN QUERY PLAN", sits_beside: "sqlgov.result_checks"}
+stall_impact: {warehouse: "sqlgov.make_data seed 290 over world seed 280", cut: "loads shipped after the stated day removed; claims complete", days: ["2027-09-27", "2027-09-20", "2027-09-10"]}
+exercises: {ex1_jitter_sd: [5, 12, 20, 30, 45], ex2_bands: [0.15, 0.2, 0.3, 0.4, 0.5, 0.6], ex3_schedules: ["daily 06:00", "daily 08:00", "daily 09:00", "every 6 hours", "hourly"], ex4_wm_warn_hours: [30, 36, 48, 72]}
+seeds_used: [300, 301]

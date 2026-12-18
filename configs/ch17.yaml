@@ -1,0 +1,9 @@
+# Assumptions used by the Chapter 17 lab (Westbrook fixture; every person and value synthetic)
+model_calls: none (the language-model pass is a stand-in that reads the answer key at assumed rates; no OCR engine, real detector or redaction tool was run)
+corpus: {source: "Chapter 16 documents (1,066) plus 34 licence copies = 1,100 pages", page_view_suffix: "#17 (a new view; earlier caches and pins untouched)", people: 120, people_seed: 171, planted_identifiers: 3565}
+detectors: {patterns: {check_digit: luhn, context_cue_window_chars: 24}, list: {share_of_contacts_known: 0.6, seed: 172, near_match: "one character"}, tagger: {standin: "capitalised run with seen first names or a cue word"}, lm_standin: {recall: {name: 0.96, address: 0.93, phone: 0.97, email: 0.99, tin: 0.90, licence: 0.92, dob: 0.90}, false_word_rate: 0.004, false_on_business_address_line: 0.05, ocr_recall_multiplier: 0.85, shared_blind_spot_share: 0.6}
+redaction: {box_height_points: 11, readable_if_covered_below: 0.70, pads_points: [2, 5], glyph_widths_em: {narrow: 0.28, default: 0.55, wide: 0.85}, final_policy: "stack + lm, raster, pad 5, properties blanked"}
+audit: {seed: 173, sample_sizes: [100, 300, 1000], confidence: 0.95, bound: "exact Clopper-Pearson"}
+rights: {gdpr: "one month, extended by two (Art 12(3))", ccpa: "45 days, extended to 90 (1798.130)", retention_days: {pod_image: 365, licence_copy: 30, extracted_values: 730, review_queue: 90, logs: 30, backup: 35}, backups_days_before_today: [0, 14, 28], today: 2026-11-29}
+money: {docs_a_month: 120000, usd_per_1000: {tagger: 0.05, lm: 2.00}}
+heldout: {seed: 174, references: 200, labels: ["Order id", "Ticket", "Account", "Your ref", "Quote no"]}

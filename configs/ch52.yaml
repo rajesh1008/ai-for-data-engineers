@@ -1,0 +1,17 @@
+# Assumptions used by the Chapter 52 lab (Westbrook Logistics, April 2028 to April 2029; nothing is deployed, no real firm, person or vendor is scored; every team, seat, month, rate, reason, survey score and date below is assumed, not measured)
+model_calls: none (the gateway log, the four measures, the script rule, the event comparison, the reason classifier, the Wilson intervals and the register chain are real code over synthetic fixtures)
+sources_read: "2026-12-11 for this book (research/sources-ch52/); the story is set in February to April 2029"
+reads_from: {earlier: "team51 (wilson, register51, next_retest), gates37 (digest, entry_hash, verify_chain); none edited"}
+module: {adopt52: "six teams, twelve months of gateway log, four measures, the script rule, eight events, the pulse survey, the resistance log and its classifier, small-team intervals, Westbrook's register lines 64 to 66", lab: ch52, exercises: ch52_exercises}
+dates: {measures_fixed: 2029-02-06, warehouse_feed_change_allowed: 2029-02-13, first_adoption_report: 2029-04-03, next_exit_test: 2029-04-22}
+teams: "six, 164 seats: customer service 48, account managers 12, finance and billing 16, dispatch 30, warehouse operations 36, data and analytics 22 (adopt52.TEAMS)"
+measures: {active: "one request or more in the month", regular: "requests on 4 or more of 21 working days", kept: "regular, and keeps 85% or more of the answers (not discarded, corrected or redone by hand)", script: "one account with over 50% of its team's requests in a month and over 50% of them outside 06:00 to 20:00"}
+propensity: "a base share per team (cs 0.22, am 0.40, fin 0.30, dsp 0.18, wh 0.10, data 0.55) raised by the four changes (adopt52.LIFT) and by no announcement; an occasional band of 0.22; a jitter of 0.08 per user-month"
+overrides: "a base share per team (cs 0.09, am 0.11, fin 0.36, dsp 0.13, wh 0.31, data 0.08), lowered for finance after December 2028 (0.10) and warehouses after February 2029 (0.07); a per-user lean of 0.3 to 2.7"
+script: "dsp-17, a planner's account, sends 6,200 to 6,600 requests a month at night from January 2029"
+events: "four announcements (town hall April 2028, training week June 2028, posters September 2028, all-hands January 2029) and four changes (case-screen panel July 2028, wait from 11 s to 4 s November 2028, chart drafting removed December 2028, dock events every 15 minutes February 2029)"
+pulse: "quarterly score 4.1, 4.2, 4.1, 4.2 out of 5 from 61, 58, 49 and 44 answers"
+resistance: "33 reasons in February 2029 (adopt52.RESIST); eight phrase rules in order; an unmatched reason is left for a person"
+seeds_used: "520 as a hash prefix for every user-month (SHA-256); no random draw"
+exercises: {"52.1": "Fernhill Dairies: one month of 40 seats read four ways", "52.2": "Brackenridge Parcel: twelve reasons classified", "52.3": "Hollin Freight: a script and a power user", "52.4": "Ashby Insurance: a training week on a team of nine"}
+verified_vs_illustrative: {verified: "every count, share, change, bar, interval, digest, date and register line in qa/ch52_lab_output.txt and qa/ch52_exercises_output.txt follows from the code and the fixtures", illustrative: "the teams, seats, propensities, lifts, override rates, the script, the events and their dates, the pulse scores, the reason texts, the exercise firms and the story dates are assumptions; the published adoption figures and definitions come from pages read on 2026-12-11"}

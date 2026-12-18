@@ -1,0 +1,28 @@
+[project]
+name = "westbrook-kit"
+version = "0.1.0"
+description = "Companion code, fixtures and scorers for the book AI for Data Engineers (all data synthetic)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Rajesh Ranjan Mahapatra"}]
+dependencies = []
+
+[project.optional-dependencies]
+lab = ["duckdb>=1.1", "pandas>=2.2", "pyyaml>=6.0"]
+figures = ["matplotlib>=3.9"]
+tokeniser = ["tiktoken>=0.14"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["westbrook_kit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

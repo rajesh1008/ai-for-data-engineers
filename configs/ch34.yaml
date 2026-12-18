@@ -1,0 +1,16 @@
+# Assumptions used by the Chapter 34 lab (Westbrook fixture; every question, label, release and cost synthetic)
+model_calls: none (no model was run; the releases and the model grader are stand-ins with assumed habits; the truth function, the judge, the graders, the intervals and the tests are real code)
+reads_from: {assistant_and_truth: analyst (Chapter 29's semantic arm, judge and truth function), governed_session: sqlgov, interval_and_kappa: question_bank (Chapter 7's wilson and cohen_kappa), replay: entitle33 (Chapter 33's stream, read only), regression_set: "Chapter 29's 115 judged questions"}
+traffic: {month: "February 2028", asks: 2140, mix: {carrier_claims: 820, claim_value: 610, late_loads: 380, avg_weight: 150, rate: 90, ambiguous: 70, write: 20}, caps_share: 0.15}
+golden_set: {n: 300, stratified: true, min_per_stratum: 20, seed: 340, prompt_examples: "first 6 of Chapter 29's judged questions (release 2's prompt)"}
+releases:
+  r1: {p_pick: 0.92, ask_caps: 0.0, cost_per_question: 0.0042, missing_period: 0.08, unsupported_remark: 0.02, note: "Chapter 29's semantic arm"}
+  r2: {p_pick: 0.96, ask_caps: 0.3, cost_per_question: 0.0061, missing_period: 0.02, unsupported_remark: 0.05, note: "a stand-in for a newer model; not a claim about any provider"}
+labellers: {kasia_slip: 0.015, tomas_slip: 0.02, tomas_reading: "passes a right figure with no period", adjudicator: Ray Marchant}
+model_grader: {leniency: 0.20, habits: "passes a plausible wrong value at the leniency rate, often misses a missing period, passes remarks, now and then fails a good answer"}
+comparison: {paired: true, bootstrap_resamples: 2000, aa_runs: 20, correction: holm}
+thresholds: {recorded: "Mon 13 Mar 2028", digest: 337d9cae6298, accuracy_lower_bound: 0.90, violations_max: 0, false_refusal_max: 0.03, grounded_min: 0.97, not_worse_than_current: -0.02, regression_violations_max: 0, regression_false_refusals_max: 1, model_grader_kappa_min: 0.60}
+gate: "Fri 24 Mar 2028"
+exercises: {ex1_qids: [F0493, F1957, F0583, F1876, F0108, F1401, F0629, F2003], ex2_leniencies: [0.2, 0.5, 0.8, 1.0], ex3: {handwritten_per_week: 452, disagree: [0.01, 0.02, 0.04], drops: [0.005, 0.01, 0.02]}, ex4_harrow_pike: {golden_n: 200, true_rates: [0.86, 0.90, 0.94], gates: [0.82, 0.85, 0.88], current_rate: 0.88, wrong_cost: 40, asks_a_month: 9000, wait_cost: 6000}}
+seeds_used: [340]
+illustrative_not_measured: [the month's mix of question kinds, the two releases' habits and costs, the labellers' slips and Tomás's reading, the model grader's leniency and habits, the thresholds, the disagreement shares and drops of Exercise 34.3, every Harrow & Pike figure]

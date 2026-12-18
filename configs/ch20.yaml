@@ -1,0 +1,14 @@
+# Assumptions used by the Chapter 20 lab (Westbrook fixture; every order, document, person and rate synthetic)
+model_calls: none (no language model, OCR engine, detector or vendor reader was run; the reader and its anchor recovery are stand-ins in refscrub.py)
+month: {start: 2026-12-21, days: 31, end: 2027-01-20, orders: 16000, order_refs: "mailthreads.order_refs(16000, seed=200)", documents: "pod + receipt per order, customs entry for half (39,973)", seeds: {orders: 200, documents: 201, people: 202, sample: 203, rollout: 204}}
+sites: {consignee_sites: 6000, skew: "weight 1/(i+200)", named_customer_share: 0.45, named: "fixtures.CUSTOMERS (5)", others: "Account 006 to 300"}
+reader_rates: {smudged_reference: 0.015, reference_split_by_reader: 0.06, damaged_tax_number: 0.15, receiver_phone_on_pod: 0.9, licence_on_receipt: 0.8}
+policies:
+  B: "Chapter 17 patterns (strict check digit, exact digits, Apt cue for addresses) + cue rule for names after 'by' and 'Driver'"
+  B2: "B with check digit off, fuzzy digits (O, o, l, I, B, S, G) and a numeric-identifier rule: optional two characters and separator, then 7 to 9 digit-like characters"
+  B3: "B2 with a protected key: a flagged word that the order table knows (reference or purchase order) becomes a keyed token WBK-/POK- (versions.KEY, demonstration key in the open)"
+anchor_recovery: {all: "single candidate for party and day, else first candidate without a document of its type (vendor default)", unique: "single candidate only", off: "none"}
+validation: "Chapter 16 record checks in miniature: party, day, pallets and purchase order against the order named by the reference"
+alarm_lines: {key_survival: "under 99% of readable references", fallback: "p-chart, three standard errors over the policy B month", mismatch: "p-chart, three standard errors over the policy B month"}
+money: {reader_usd_per_1000: 10.0, minutes_a_mismatch: 6, minutes_a_hold: 4, cost_of_cash_a_year: 0.08, invoice_usd: "600 to 4,800 per order, uniform in hundreds", note: "assumed, illustrative"}
+dates: {b2_live: 2026-12-21, discovered: 2027-01-20, gate: 2027-01-29}

@@ -1,0 +1,12 @@
+# Assumptions used by the Chapter 14 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (triage is a rule-based stand-in for an assistant that reads alerts)
+bridge: {rows: 1272, source: "Chapter 12's order day (seed 12; orders seed 121), as the 14 October plan", cases_per_link_mean: 313, distribution_bounds: "250 to 376 (clean mean +-20%)"}
+tests: {on_load: [freshness, volume, completeness, schema, referential, grain, reconcile], after_publish: [distribution], completeness: {warn_if: 1, error_if: 6}}
+faults: {partial: "first 812 rows", doubled: "812 rows twice", stale: "built from 02:00, latest change 07:40", renamed: "cases -> qty", units: "cases // 12", orphans: "40 unknown load refs", nulls: "60 null cases", swapped: "50 links swap loads"}
+versions_14_oct: {complete: "to 02:12", partial: "02:12 to 06:40, 812 rows", doubled: "06:40 to 07:30, 2084 rows", final: "from 07:30, 1272 rows"}
+query_history: {seed: 141, window: "02:00 to 10:00", accounts: {declared: 4, undeclared: 3}}
+monitor_series: {seed: 142, days: 61, from: "2026-09-01", weekday_rows: 1272, weekend_factor: 0.55, noise: 0.025, shutdown: "2026-10-12 (x0.62)", incidents: {"2026-10-14": 812, "2026-10-22": 940, "2026-10-28": 2010}}
+monitors: {fixed: "+-10% of 1272", rolling: "3 sigma of the last 7 days", weekday: "+-15% of the median of the last 4 same weekdays"}
+false_alarm_simulation: {checks: 300, alpha: 0.01, days: 30, seed: 143}
+harrow: {stores: 30, days: 60, seed: 144, outages: "stores 3, 11, 22 send 40% of rows", alert: "20% under reference"}
+saltmarsh: {days: 30, asleep_seed: 136, doubled_seed: 146, doubled_days: 2}

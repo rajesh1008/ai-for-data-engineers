@@ -1,0 +1,12 @@
+# Assumptions used by the Chapter 59 lab (Westbrook Logistics & Harrow & Pike, 14 September 2029; no model, warehouse, billing API or vendor is called; no real firm, person or vendor is described; every estate flag, revenue delta, golden-set item outcome and pitch score below is synthetic, not measured)
+model_calls: none (estate linter, revenue reconciliation, 60-item migration simulator, renaming-cycle scorer and register line 79 are deterministic Python)
+sources_read: "2026-12-18 for this book (research/sources-ch59/); the story closes on Friday 14 September 2029, three weeks after Chapter 58's five-table review"
+reads_from: {earlier: "table58 (register58, 78 lines, head 43416c24974b), gates37 (digest, entry_hash); none edited"}
+module: {patterns59: "12 patterns, 12 anti-patterns, static estate linter, runtime revenue reconciliation failure injection, 60-item golden-set gen N -> gen N+2 migration evaluator, renaming-cycle classifier, register line 79", lab: ch59, exercises: ch59_exercises}
+dates: {closing_letter: 2029-09-14}
+seeds_used: "590 (patterns59) in digest payload; no random draw"
+exercises:
+  "59.1": "Alder & Finch: passes all 12 static linter checks yet serves two revenue figures ($9,150,200 vs $8,934,700, delta $215,500 / 2.36%)"
+  "59.2": "Brampton Freight: strict zero-regression migration gate vs permissive ceiling that ships $41,800 silent accrual drift"
+  "59.3": "Cromwell Marine: scoring a 'Context Layer 2.0' pitch against the four durable tests (2/4 partial: steering without enforcement)"
+  "59.4": "Dunmore Logistics: prioritising Harrow & Pike's three open findings (P02 single metric owner -> P06 human-gated repair -> P12 peer verification)"

@@ -1,0 +1,12 @@
+# Assumptions used by the Chapter 9 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none
+log: {seed: 9, days: 7, active_shipments: 20000, updates_a_day: "2,300 to 2,800 intents", hot_loads: 60, hard_deletes_a_day: "14 to 24 plus 15 cancel-after-update, plus 36 in 36 minutes on the Wednesday"}
+planted: {billing_close_late_commits_a_day: 12, ten_hour_transaction: "Thursday 03:20 to 13:20 on one load", bulk_fix: "Wednesday 14:20, 40 rows, updated_at not touched"}
+nightly_extract: {at: "06:40", cursor: "updated_at, strictly greater", target: "merge by key, highest row version wins"}
+schedules: {duplicated: "4% of events twice", late: "window of 20 plus 8% delayed by 300 to 500 positions", retried: "crash at 60% of the log, restart from the 500-event checkpoint"}
+bootstrap: {t0: "Wednesday 12:00", chunk_rows: 2500, minutes_between_chunks: 5, minutes_to_apply: 8, gap_minutes: 30}
+replica: {limit_min: 5, stall_start: "10:12 on 30 June", stall_min: 47, receiver: connected throughout}
+slot: {wal_gb_per_h: {quiet: 0.6, business: 1.9, month_end: 11.5}, free_gb: 180, cap_gb: 100, resnapshot_rows: 410000000, rows_per_s: 20000}
+edi: {carrier: Lakeshore Line, gateway_down: "09:10 to 10:40", backlog: "newest first at 10:41", repeats: 2}
+harrow: {orders: 61500, seed: 19, duplicates: 0.03, cancelled: 0.035, late: 0.02, adjusted: 0.22, stall_at: "15:10", tolerance_usd: 25000}
+saltmarsh: {feeds: 1, replica: "about $60 a month (Chapter 8)"}

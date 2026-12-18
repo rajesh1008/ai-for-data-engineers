@@ -1,0 +1,17 @@
+# Assumptions used by the Chapter 37 lab (Westbrook fixture; every owner, date and open item is the case's own; no gate number is assumed)
+model_calls: none (no model was run; the register, the digests, the margins, the keys, the pack renderer, the pack gate and the tests are real code)
+reads_from: {gates: "evals34 (Chapter 34 gate, digest 337d9cae6298), agenteval35 (Chapter 35 gate, digest ed1c59afb9a2), calibrate36 (Chapter 36 gate, digest e9cbb79e5a51), tools32 (Chapter 32 replay and LIMITS), entitle33 (Chapter 33 replay); none edited"}
+dates: {gate_32: "Fri 11 Feb 2028", gate_33: "Fri 25 Feb 2028", thresholds_34_written: "Mon 13 Mar 2028", gate_34: "Fri 24 Mar 2028", thresholds_35_written: "Mon 3 Apr 2028", gate_35: "Fri 7 Apr 2028", thresholds_36_written: "Mon 10 Apr 2028", gate_36: "Thu 13 Apr 2028", register_opened_and_pack_thresholds_written: "Tue 18 Apr 2028", review_and_declined_proposal: "Thu 20 Apr 2028", pack_read_and_signed: "Fri 21 Apr 2028"}
+retrospective_digests: {gate_32: {value: 4f5ab5a555e7, over: "tools32.LIMITS, wrong effects in the replay (0), good calls refused in the replay (2)", written: "Tue 18 Apr 2028, after the decision"}, gate_33: {value: a74a46108f8c, over: "entitle33.CHECKS, leaks (0), good requests refused (0), ambiguous names sent back (2)", written: "Tue 18 Apr 2028, after the decision"}}
+scopes: [none, shadow, supervised, unattended]
+approved_scope_by_gate: {32: supervised, 33: supervised, 34: none (a standard), 35: supervised, 36: shadow}
+keys: {32: [Martin Hollings, Erik Lundgren], 33: [Carmen Figueroa, Ray Marchant], 34: [Kasia Dziedzic, Ray Marchant], 35: [Kasia Dziedzic, Erik Lundgren], 36: [Martin Hollings, Ray Marchant]}
+signer: Linda Kessler
+builders: [Ray Marchant, Erik Lundgren, Tomás Reyes]
+auditor_holding_no_key: Chidi Abara
+open_items: {count_lines: 13, count_distinct: 12, owners_and_dates: "assigned at the review of Thu 20 Apr 2028 (see gates37.OWNERS)"}
+pack_thresholds: {recorded: "Tue 18 Apr 2028", digest: 025918d10d79, register_lines_altered_max: 0, limits_moved_max: 0, gates_without_digest_before_run_max: 2, gates_failing_the_two_key_rule_max: 0, open_items_without_owner_or_date_max: 0, gates_without_a_not_shown_line_max: 0, scope_above_weakest_gate_max: 0}
+switches: {SCOPE_REQUESTED: shadow}
+harrow_pike_exercise_37_4: {note: "assumed (illustrative): three Pantry gates, their rows, owners and dates", gates: {1: "order lines, shadow, top band right 0.990 against 0.97, cost per line $0.95 against $1.50", 2: "questions, supervised, accuracy lower bound 0.912 against 0.90", 3: "access, supervised, rows served outside a buyer's categories 0"}, keys: {1: [Rachel Dunne, Megan Ortiz], 2: [Rachel Dunne, Nora Keating], 3: [Rachel Dunne, Megan Ortiz]}, signer: Eli Brennan, builders: [Ben Holloway, Chris Walsh]}
+seeds_used: []
+illustrative_not_measured: [the owners, dates and open items of the pack, the approved scope of each gate as the pack records it, the two retrospective digests' contents, the pack thresholds, every Harrow & Pike figure, owner and date]

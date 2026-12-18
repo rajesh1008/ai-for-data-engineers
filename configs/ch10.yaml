@@ -1,0 +1,10 @@
+# Assumptions used by the Chapter 10 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (ticket wording from the stand-in draft_text, which varies with the call number and the minute)
+gate_day: {date: "Monday 20 July 2026", site: "Joliet (CHI-11)", seed: 10, carriers: [Lakeshore Line, Ridgeway Haulage, Prairie Express, Kestrel Freight], arrivals_per_carrier: 120, hours: "06:00 to 18:00", on_time: "at the gate by appointment + 15 min", no_coverage: "6% of devices buffer 20 to 90 min", kestrel_gateway_down: "13:05 to 15:00, backlog behind live traffic"}
+watermark: {bound_min: 10, idle_timeout_min: 15, heartbeat_every_min: 5, heartbeat_transit_min: 2, allowed_lateness_min: 120, windows: "tumbling, one hour, event time"}
+questions: {asked_every_min: 15, question: "loads that missed their appointment in the last full clock hour"}
+estimates: {date: "Wednesday 12 August 2026", seed: 12, loads: 900, customers: [Pellham Foods, Halvorsen Home], every: "25 to 55 min of carrier time", drift: "3 in 10 late, 1 in 10 late then recovering", repeats: "4% within 10 min; 6 resent 3 to 5 h later", lakeshore_gateway_down: "09:10 to 10:40, backlog newest first from 10:41", alert_after_min: 15}
+crash: {at: "10:49", checkpoint_every_min: 10, restart_min: 3, sinks: [none, plain, text, key, outbox]}
+state_ttl_min: [60, 240, all day]
+harrow_pantry: {seed: 31, shoppers: 900, offline_share: 0.05, offline_delay_min: "10 to 120", session_gap_min: 30}
+saltmarsh: {events_per_year: 1900000, recompute_every_min: 15}

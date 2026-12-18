@@ -1,0 +1,8 @@
+# Thresholds used by the Chapter 1 lab (illustrative policy values, Westbrook fixtures)
+as_of: 2026-03-16
+freshness:
+  partition_max_lag_days: 1
+  content_min_rows: 500
+  content_max_lag_days: 1
+on_time_window_days: 14
+exception_owner: Erik Lundgren

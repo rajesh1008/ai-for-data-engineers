@@ -1,0 +1,12 @@
+# Assumptions used by the Chapter 18 lab (Westbrook fixture; every person, page and value synthetic)
+model_calls: none (no OCR engine, model, lineage server or graph database was run; the provenance store is plain Python in westbrook_kit/versions.py)
+corpora: {quality: "Chapter 15 corpus, 600 files, 1,534 pages, 632 arrivals with 32 resends (seed 152)", provenance: "Chapter 17's 1,100 pages (#17 views) with Chapter 16 values"}
+quality: {weeks: "4 x 158 arrivals in arrival order", reference: "weeks 1-2", lexicon: "alphabetic words of 3+ letters read with confidence >= 0.90 or from a text layer in weeks 1-2", readability: "share of a page's alphabetic words the lexicon knows; None under 5 words", low_threshold: 0.85, psi_bins: [0.0, 0.70, 0.80, 0.90, 0.95, 1.01], psi_epsilon: 0.0001, null_psi: {weeks_drawn: 200, seed: 182, percentile: 0.95}, near_repeat: {simhash_bits: 64, hamming_k: 6, identifier_check: "Chapter 15 same_paper"}}
+constructed_drifts: {scanner_replaced: "scanner and fax pages of week 4: contrast -0.30 (floor 0.3), dpi capped at 200, page ids suffixed #18s", portal_sends_page_1: "portal and email files of week 4 keep only page 1 of each document", resends: "25% of week 4 files sent again, half exact, half rescanned (seed 183)"}
+timeline: {first_read: 2026-11-02, pages_read_over_days: 26, emergency_scrub_policy_A: "2026-12-01 to 2026-12-03, first 550 pages", final_policy_B: "2026-12-07 to 2026-12-08, remaining 550 pages", summary_table_built: 2026-12-01}
+policies: {A: "stack of three, raster, pad 2, SEEN 0.70, properties blanked", B: "stack + lm stand-in, raster, pad 5, SEEN 0.70, properties blanked"}
+answers: {count: 400, seed: 181, days: "2 Nov to 10 Dec 2026", rule: "each answer quotes one line of the chunk the index held for that page on that day"}
+reader_upgrade: {from: standin-v1, to: standin-v2, value_changed_if: "words inside the value's box differ between the two reads (an upper bound on re-extraction changes)"}
+ids: {content_id: "sha256 of kind + text, first 16 hex", keyed_values: "HMAC-SHA256 with an invented key, in the open (westbrook-demo-prov-key-not-a-secret)"}
+erasure: {subject: 98, second_subject: "second most printed (62)", walk: "descendants of the arrived versions of the pages the person is printed on", search: "Chapter 17 Stores.has (exact name, email, phone, licence; fuzzy phone digits)"}
+money: {docs_a_month: 120000, storage: "JSON lines, uncompressed"}

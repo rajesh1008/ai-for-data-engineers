@@ -1,0 +1,23 @@
+# Assumptions used by the Chapter 5 lab (Westbrook fixtures; every value synthetic unless marked)
+as_of: 2026-05-08
+model_calls: none   # the week of PODs is a record of outcomes with planted counts, not a model run
+week_of_pods:
+  period: [2026-04-20, 2026-04-24]
+  sites: {CHI11: {name: Chicago South, scanned: 1600, illegible: 38, not_pod: 26}, JOL: {name: Joliet, scanned: 1000, illegible: 23, not_pod: 17}}
+  fields: {deterministic: [pod_number, shipment_ref], model: [delivery_date, received_by]}
+  routed_fields: {pod_number: 9, shipment_ref: 13, delivery_date: 118, received_by: 135}
+  accepted_wrong: 11          # found by full reconciliation; one falls in the audit sample
+  audit: every 10th straight-through POD in scan order
+  seed: 5
+volumes_from_chapter_2: {documents_per_month: 120000, pods_per_month: 52000, pod_keying_minutes: 0.52, keying_hours_a_year: 20428}
+statuses: [vendor claim, demonstration, tested on our records, in production with monitoring, withdrawn]
+legal_moves: [vendor claim -> demonstration, vendor claim -> tested, demonstration -> tested, tested -> production, production -> tested (demotion), any -> withdrawn]
+board_pack_rules:
+  B1: measurements need tested on our records or in production with monitoring; forecasts grade A/B only and labelled; plans carry no percentage
+  B2: owner is a named Westbrook person
+  B3: a Westbrook measurement within 90 days
+  B4: metric words match the evidence (accuracy, live, valid, without human involvement); every percentage computable from the evidence
+  B5: scope words of the evidence stated on the line
+  B6: period stated; sampled figures carry a 95% interval
+production_monitor_max_gap_days: 7
+break_even_delivery_date_error: 0.0009   # Chapter 2, pod_delivery_date p = 0.9991

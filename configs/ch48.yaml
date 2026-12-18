@@ -1,0 +1,14 @@
+# Assumptions used by the Chapter 48 lab (Westbrook fixture; nothing is deployed and no real vendor is scored; the sprint, the deliveries, the clause, the fee and every exercise figure below is assumed, not measured)
+model_calls: none (the ready check, the held-out cut and bound, the eight acceptance tests, the sprint replay, the clause replay, the exit test as a condition, the pack and drill, the gate and the register are real code over synthetic fixtures)
+sources_read: "2026-12-11 for this book (research/sources-ch48/); the story is set in September and October 2028"
+reads_from: {earlier: "exit47 (register47, policy47_rows, CHOSEN, export_definition, import_definition, export_trace, CREDENTIALS, RETEST_EVERY), never46 (LINES, ALLOW_M5, scan), ontology28, evals34 (golden), incident43 (traffic), gates37 (digest, entry_hash, append_event, verify_chain); none edited"}
+module: {sprint48: "ten candidate items, ready check, eight acceptance tests, sprint replay, clause, payments, exit test as a condition, pack, drill, gate and register lines 52 to 55", lab: ch48, exercises: ch48_exercises}
+sprint: {ready_on: 2028-09-07, start: 2028-09-11, weeks: 6, exit_test_on: 2028-10-24, allowed_on: 2028-10-24, recorded_on: 2028-10-25, capacity_person_days: 6}
+held_out: {questions: 100, target_lower_bound: 0.85, confidence: "0.95 one-sided", vendor_claim_on_development_cut: "192 of 200 (assumed)"}
+clause: {vendor_draft: "5 business days of silence accepts", as_amended: "silence never accepts; verdict within 10 business days"}
+fee: {total_usd: 150000, holdback: 0.20, release: "on all eight items accepted and the exit test passing"}
+cost: {price_usd_per_million_tokens: {input: 3.0, output: 15.0}, cap: "125 per cent of the desk's cost per ask today"}
+submissions: "fourteen scripted deliveries over six weeks, six of which fail their test; the evidence each carries is assumed"
+exercises: {"48.1": "Saltmarsh Freight: six pilot items", "48.2": "Harrow & Pike: nine deliveries, four failing, waits of 1 to 9 business days", "48.3": "a components maker: three runtimes on 80 held-out questions, target 0.80", "48.4": "a nine-artefact pack, a three-task runbook, four later changes"}
+seeds_used: [480 (nothing here draws a random number), 340 (Chapter 34's golden set), 430 (Chapter 43's traffic)]
+verified_vs_illustrative: {verified: "every count, digest, bound, cost, payment and date in qa/ch48_lab_output.txt and qa/ch48_exercises_output.txt follows from the code and the fixtures", illustrative: "the vendor, its deliveries and their timing, the vendor's score on the development cut, the fee and holdback, the clause, the capacity, the runbook and the exercise companies are assumptions"}

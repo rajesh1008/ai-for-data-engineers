@@ -1,0 +1,9 @@
+# Assumptions used by the Chapter 16 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (the extractor is a stand-in over Chapter 15's page corpus; no OCR engine and no language model was run)
+corpus: {source: "Chapter 15 page corpus (600 files, 1,238 documents, 1,534 pages)", documents_in_scope: 1066, types: [bill_of_lading, proof_of_delivery, rate_confirmation, invoice, customs_entry], fields: 5542}
+extractor: {seed: 162, label_parser: "field found by its printed label; value is the words beside it, box is their union", slip_share_of_word_error: 0.6, confident_slip_share: 0.3, rates: {swap_ref: 0.04, header_fill: 0.5, cross_doc: 0.04}, page_view_suffix: "#16 (a new view; Chapter 15 caches and pins untouched)"}
+records: {seed: 163, tables: [orders, loads, billing], damage: {missing: 0.06, keying: 0.02, paper: 0.03, short: 0.03, weight: 0.03, date_off: 0.03}, weight_tolerance: 0.02, date_tolerance_days: 1, built_from: "the answer key, then damaged"}
+dates: {dmy_customers: [Corrigan Tools, Verity Pharma], dmy_share_for_those_customers: 0.9}
+second_reader: {engine: standin-v2, fields_that_matter: 15, scanned_pages_only: true, repeat_share_sensitivity: [0.0, 0.3, 0.6]}
+check_digit_study: {seed: 164, numbers_per_scheme: 2000}
+money: {review_seconds_a_held_field: 20, fte_hours_a_month: 120, review_budget_hours: 400, westbrook_docs_a_month: 120000, harrow_docs_a_month: 22000, saltmarsh_docs_a_month: 900, audit_confidence: 0.95}

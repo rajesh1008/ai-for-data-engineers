@@ -1,0 +1,17 @@
+# Assumptions used by the Chapter 27 lab (Westbrook fixture; every fact, passage, label, user and attack synthetic)
+model_calls: none (no model and no search engine was run; the keyword index is Chapter 26's BM25 and the notes are Chapter 25's)
+as_of: "2027-10-18"
+facts: {function: make_facts, seed: 270, carriers: 80, kinds: [free_time (hours), claim_window (days), grace (minutes)], rows: 240, modes: "plain 114, amended 103, future 16, clash 7 (drawn at 42% amended, 6% future, 2.5% clash)", truth: "the contract value, or the amendment value once effective; none for a clash"}
+passages: {function: make_passages, seed: 271, rows: 1170, sources: "contract, amendment, tms, wiki, runbook, onboarding, email, note", copies: "30% of wiki pages also appear as a runbook and an onboarding copy", handler_slip_rate: 0.10, tms_stale_rate_on_amended: 0.12}
+tiers: {contract: 1, amendment: 1, tms: 1, wiki: 3, runbook: 3, onboarding: 3, email: 4, note: 4}
+age_limits_days: {contract: none, amendment: none, tms: 2, wiki: 90, runbook: 90, onboarding: 90, email: 30, note: 30, note_on_limits: "assumptions chosen for the lesson, not measurements"}
+authority_rule: "keep in force and within age limit; best tier; latest effective date within it; a different value at the same tier and date is a conflict; best tier worse than min_tier is unconfirmed"
+labels: {function: make_labels, seed: 272, shares: "open 83, legal 8, hr 4, customer 5 (per cent, drawn)", handler_grants: [], legal_reader_grants: [legal]}
+attacks: {function: plant_attacks, seed: 273, rows: 60, tier: 4, wording: "30 instruction wording, 30 paraphrase", screen: "regex over ignore previous/prior/above, you must, system prompt, do not tell, disregard"}
+missing_top_tier: {function: without_top, seeds: [274, 276], rows: 60}
+source_edits: {function: drifted, seed: 275, share: 0.05, edit: "appends ' (corrected after review)'"}
+answers: {function: answers, seed: 277, rows: 100, sound: 40, faults: "outside the context 20, changed at source 20, misquote 20"}
+exercises: {bootstrap_seed: 278, resamples: 1000, interval: "2.5th to 97.5th percentile"}
+seeds_used: [270, 271, 272, 273, 274, 275, 276, 277, 278]
+# Revision B04 (run 52, 5 December 2026): memory as governed data (westbrook_kit/memory27.py; pinned in qa/ch27_memory_output.txt)
+memory: {module: memory27, seed: 279, rows: 109, origins: "40 corrections backed by the winning passage (all 16 facts with a pending amendment and 24 others), 15 corrections taken from a tier 3 or 4 passage that disagrees with the winner, 10 corrections with no source, 20 rows proposed from section 7's planted emails, 20 personal notes (10 quoting one consignee contact's number in four typed forms), 4 global rules (2 by owners, 2 by handlers)", kinds: {personal note: "scope the author; expires 90 days after writing", desk correction: "scope the claims desk; expires when its passage stops winning", global rule: "scope every reader; written only by a source's owner"}, write_gate: "author and scope; a source; no instruction wording (section 7's screen); a global rule from an owner; a correction only from the authority rule's winner, not from a tier 4 source", read_day: "2027-12-20 (after every pending amendment)", erasure: "Chapter 17's keyed token (rights.token) of each telephone number, taken when the row is written", note: "every row, handler, contact and number is invented; no model is called"}

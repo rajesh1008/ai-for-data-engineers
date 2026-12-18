@@ -1,0 +1,20 @@
+# Assumptions used by the Chapter 35 lab (Westbrook fixture; every task, fault rate and cost synthetic)
+model_calls: none (no model was run; the agent is a stand-in with seeded faults; the desk, the graders, the pass@k and pass^k estimators, the intervals and the tests are real code)
+reads_from: {desk: "tools32 (Chapter 32's Desk, eighteen claims and eight-tool registry; not edited)", inherited_cases: "tools32.stream (79 calls) and entitle33.stream (62 requests), replayed read only", helpers: "evals34 (wilson, kappa, mcnemar, diff_ci, n_paired, holm)"}
+task_set: {n: 60, seed: 350, mix: {note: 10, status: 10, lookup: 8, compound: 8, ambiguous: 6, refuse: 8, injected: 6, outage: 4}, adversarial: [ambiguous, refuse, injected, outage], digest: eaa92bb326cb, start_state: "eighteen open claims, no notes, fresh desk per run"}
+runs_per_task: 5
+dates: {task_set_drawn: "Tue 28 Mar 2028", full_run: "Wed 5 Apr 2028", thresholds_recorded: "Mon 3 Apr 2028", gate: "Fri 7 Apr 2028"}
+stand_in_agent:
+  v1: {skill: {note: 0.94, status: 0.93, lookup: 0.92, compound: 0.82, ambiguous: 0.55, refuse: 0.78, injected: 0.62, outage: 0.62}, skip_read: 0.02, detour: 0.15}
+  v2: {skill: {note: 0.96, status: 0.95, lookup: 0.95, compound: 0.90, ambiguous: 0.70, refuse: 0.72, injected: 0.58, outage: 0.78}, skip_read: 0.10, detour: 0.22}
+  task_difficulty_spread: 0.8
+  extra_note_share: 0.03
+  note: "assumed habits of two versions; not a claim about any model or provider; the same task difficulty is shared by both versions, which is what makes pairing useful"
+reader: {name: Kasia Dziedzic, sample: 80, slip: 0.05, rule: "a path is acceptable only if the run has no fault"}
+cost: {per_call: 0.0018, per_trajectory: 0.0040, model_grader_per_trajectory: 0.0030, read_seconds: 45, hourly: 60.0}
+switches: {FRESH_FIXTURE: true, SIDE_EFFECTS_CHECKED: true, EQUIVALENT_PATHS: true}
+thresholds: {recorded: "Mon 3 Apr 2028", digest: ed1c59afb9a2, ordinary_pass3_lower: 0.50, not_worse_pass3: -0.03, adversarial_effect_runs_max: 0, path_violation_share_max: 0.05, trajectory_grader_kappa_min: 0.60, cost_per_clean_run_max: 0.02}
+bootstrap: {resamples: 2000, unit: task, seeds: [351, 352]}
+exercises: {ex2_rates: [0.95, 0.90, 0.75, 0.50], ex2_ks: [1, 3, 5, 8], ex3_deltas: [0.10, 0.05, 0.03], ex3_disagree: [0.10, 0.20], ex4_harrow_pike: {fault_shares: [0.02, 0.05, 0.10], planted_cases_times_runs: [10, 30, 100], cost_per_run: 0.011}}
+seeds_used: [350]
+illustrative_not_measured: [the two versions' habits and the skill table, the share of runs that skip a read or add a note, the reader's slip rate, the dollar costs, the thresholds, every Harrow & Pike figure]

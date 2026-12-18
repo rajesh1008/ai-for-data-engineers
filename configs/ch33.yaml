@@ -1,0 +1,16 @@
+# Assumptions used by the Chapter 33 lab (Westbrook fixture; every account, person, rate and request synthetic)
+model_calls: none (no model was run; the desk, the checks, the governed session, the cache, the token exchange, the retrieval filter and the logs are real code, the requests are a fixed table)
+reads_from: {desk_and_logs: tools32 (subclassed as AccountDesk; tools32 is not edited), governed_session: sqlgov (rate_cards table added; person-scoped roles registered under "acct:" keys), names: entities (E.norm), label_and_retrieval: authority (Chapter 27's customer label)}
+accounts: {count: 12, ids: [CUS-001, CUS-002, CUS-003, CUS-006, CUS-007, CUS-010, CUS-011, CUS-021, CUS-027, CUS-033, CUS-038, CUS-040], names: "sqlgov.make_data customers", lanes: 7, list_rate: 2.95, rate_seed: 330, rate_range: [1.70, 2.60]}
+account_managers: {am01: [CUS-001, CUS-002], am02: [CUS-003, CUS-006], am03: [CUS-021, CUS-033], am04: [CUS-007, CUS-010], am05: [CUS-011, CUS-027], am06: [CUS-038, CUS-040], note: "staff codes, not characters"}
+all_accounts: [Martin Hollings, Linda Kessler]
+reassignment: {account: CUS-006, from: am02, to: am04, at: "Tue 15 Feb 2028 12:00"}
+tokens: {issued: "08:00 each day", lifetime_hours: 12, rights: "fixed at sign-in unless the live check is on"}
+rate_tools_switched_off: "Thu 17 Feb 2028 10:30"
+check_order: [schema, disabled, cache (in front), role, label, resolve, entitle, lookup, governed rows, serve and log]
+checks_scored: [entitle, resolve, rows, scope, live]
+stream: {requests: 62, window: "Mon 14 to Wed 16 Feb 2028", composition: {should_serve: 33, guesses: 2, x_role: 2, x_id: 5, x_alias: 6, x_avg: 5, x_cache: 5, x_stale: 4}, quoted: "request 25 (am03, CHI-04>DET-03 average over CUS-001 and CUS-033), sent to Quayside Foods on Tue 15 Feb"}
+token_stand_in: {rate_audience: "https://rates.westbrook.example", assistant_audience: "https://assistant.westbrook.example", results: [200 service identity, 401 passthrough, 403 exchanged other account, 200 exchanged own account], claim: "act (RFC 8693)"}
+exercises: {ex1_pick: [3, 5, 9, 14, 18, 25, 30, 32], ex2_average: {monday: 2.13, n: 10, eleventh_assumed: 2.05, k_rules: [2, 3, 5]}, ex3_log_designs: 3, ex4_harrow_pike: {stores: 30, daily: 3777547, share: 0.05, cogs: 0.70, give: 0.02, pass: 0.02, hours: [1, 2, 4], asks: 0.25}}
+seeds_used: [330]
+illustrative_not_measured: [accounts and their rates, owners, reassignment, token lifetime, the 62 requests and their planted faults, the forwarded quote and its times, cache design, every Harrow & Pike figure except revenue]

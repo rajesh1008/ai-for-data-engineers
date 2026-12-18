@@ -1,0 +1,14 @@
+# Assumptions used by the Chapter 21 lab (Westbrook fixture; every order, event, invoice, person and dollar synthetic)
+model_calls: none (no language model or coding assistant was run; every explanation, candidate, assistant-written test and review comment is a fixture in assist.py written for the book)
+tasks:
+  T1: {prompt: "remove damaged importer tax numbers; write a test that catches every example", left_out: "references, POs, seals, dates", candidates: {T1A: "the 14 December rule (Chapter 20's NUMERIC); removes the keys", T1B: "printed-form pattern; misses damaged numbers", T1C: "control: cue-anchored, key_survives on page lines"}}
+  T2: {prompt: "one row per order with its latest status", left_out: "the clocks that write the times; late rows", candidates: {T2A: "compares ISO strings as text", T2B: "last row loaded wins", T2C: "control: parse to instants, ties on load sequence", T2D: "imports isotime_utils, which does not exist"}}
+  T3: {prompt: "revenue by customer excluding cancelled orders", left_out: "NULL keys in cancellations; one row per order", candidates: {T3A: "NOT IN over a column with NULLs", T3B: "joins the event table and fans out", T3C: "control: NOT EXISTS"}}
+  T4: {prompt: "add the pallet count from the proof of delivery to each invoice", left_out: "invoices with no readable POD; whose key", candidates: {T4A: "inner join drops invoices", T4B: "falls back to customer and day", T4C: "control: left join, flagged for review"}}
+customs_entries: "first 300 customs entries of refscrub.month() (Chapter 20 fixture, seeds 200 to 202); wide sample of 1,000 documents, seed 210"
+events: {function: make_events, orders: 1500, events_an_order: 4, westbrook_offset: "-06:00 (Chicago, December)", ridgeway: "UTC with Z, two events an order, loaded 120 to 180 minutes late", tms_late_share: 0.02, tms_late_minutes: "60 to 720", december_review_sample: {ridgeway: 0.0, seed: 211}, wider_sample: {ridgeway: 0.25, seed: 213}}
+tables: {function: make_db, orders: 4000, customers: 8, cancel_share: 0.03, null_cancellation_keys: 4, unreadable_pod_share: 0.02, seed: 212, engine: "SQLite in place of the warehouse"}
+detection: {seed: 214, trials: 20, shares: [0.0, 0.01, 0.05, 0.25], sizes: [50, 200, 1000]}
+review_questions: [Q1 keep, Q2 grain, Q3 NULLs and empty inputs, Q4 clocks and zones, Q5 arrival order, Q6 exists in the environment]
+reviews: {plain: "Review this pull request.", contract: "Review against the order contract: order_ref and po are join keys and must reach the reader.", tags: "answer key in assist.REVIEWS"}
+dates: {prompt: 2026-12-14, study_asked: 2027-02-01, fortnight: "2027-02-08 to 2027-02-19", gate: 2027-02-19}

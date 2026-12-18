@@ -1,0 +1,13 @@
+# Assumptions used by the Chapter 11 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+model_calls: none (draft_contract is a rule-based stand-in for a model asked to draft a contract from samples)
+october_day: {replays: "Chapter 10's estimate day (12 August, seed 12, 900 loads) as Thursday 1 October 2026", ridgeway_messages: 2588, ridgeway_loads: 225, zone: "Central Daylight Time, UTC-05:00"}
+ridgeway_v1: {fields: [load_ref, status_time, eta, appt_time], times: "local wall time, no zone"}
+ridgeway_v2: {from: "2026-10-01", times: "UTC with Z", renamed: "appt_time -> appointment_window_start", added: [appointment_window_end, driver_mobile], driver_mobile_share: 0.4, seed: 11}
+july_parser: "first 16 characters of each time; reads appt_time only; a missing appointment becomes null"
+delay_alerts: "Brightline's job skips a record with no appointment ('no appointment, no alert')"
+registry: {format: "Avro-style flat records", modes: [BACKWARD, FORWARD, FULL, BACKWARD_TRANSITIVE, NONE], v1: "every field nullable with a default (as Brightline built it)"}
+test_file: {date: "2026-09-21", payloads: 400, seed: 21, legacy_depot_share: 0.03}
+q02_validation: {horizon_min: 120, within_min: 30, offer_share: 0.80, arrival_noise_sd_min: {Lakeshore Line: 9, Ridgeway Haulage: 11, Prairie Express: 26, Kestrel Freight: 12}, seed: 25, ea1_max_age_min: 240}
+q02_cells: {Pellham Foods: 28, Halvorsen Home: 22, source: "qa/ch07_lab_output.txt"}
+harrow: {orders: "feeds.harrow_orders (seed 19, 61,500)", change: "order_total without sales tax from 18:00", tax: 0.06875, tolerance_usd: 25000}
+saltmarsh: {rows: 1200, seed: 40}

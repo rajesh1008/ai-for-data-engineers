@@ -1,0 +1,24 @@
+# Assumptions used by the Chapter 7 lab (Westbrook and Harrow & Pike fixtures; every value synthetic)
+as_of: 2026-06-03 09:00 (Central)
+model_calls: none   # the contacts are a record with planted counts, not a model run
+contacts:
+  period: [2026-05-04, 2026-05-15]   # ten working days
+  population: {email: 618, phone: 452, portal chat: 192}
+  sample: 400                        # proportional by channel, largest remainders: 196 / 143 / 61
+  seed: 7                            # shuffles which contact carries which label; counts are fixed
+  double_coded: 100                  # Rosa Delgado and Kasia Dziedzic; 87 agreements
+question_types: 16                   # Q01-Q16; kinds: answer, action, never, other
+not_offered: {Q09: action, Q13: action, Q14: action, Q11: never, Q12: never, Q16: other}
+register_changes_since_v1_0:
+  - {when: "2026-05-22 15:00", who: Linda Kessler, what: "steward of 'exception' is Joe Kowalczyk"}
+  - {when: "2026-05-29 11:00", who: Joe Kowalczyk, what: "EX-2 owner Joe; 'exception' not for customer answers"}
+  - {when: "2026-06-01 10:30", who: Ray Marchant, what: "new term 'stock on hand', OH-1, allowed lag 2 h"}
+unregistered: {estimated arrival: {owner: Kasia Dziedzic, due: 2026-06-12}}
+properties: [meaning, freshness, contract, content freshness check, entitlement filter, validated source, lineage, cost]
+row_budget: 50000000
+new_tables: [po_load_links, halvorsen_receiving_advice, pod_image_archive]
+harrow:
+  sources: 40          # 3 ready, 11 ownerless, 26 owned but not ready
+  questions: 60        # revenue 23, orders 14, customers 9, suppliers 8, drivers 6
+  revenue_rule: within 25000 USD of Finance's extract on every day of the 14-day window
+  require_tests_that_can_fail: true

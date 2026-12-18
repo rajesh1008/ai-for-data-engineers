@@ -1,0 +1,15 @@
+# Assumptions used by the Chapter 2 lab (Westbrook fixtures; every value synthetic)
+as_of: 2026-04-06
+keying:
+  loaded_rate_per_hour: 31.40
+  run_cost_per_document: 0.03      # grade B: pilot of 2,000 PODs and BoLs at measured token counts; R024 per-page costs are higher (stress test in the text)
+  audit_share_of_straight_through: 0.02
+credits:
+  window: [2025-04, 2026-03]
+  prevention: {keying: 0.60, stale: 0.80}   # grade B: replay of the twelve most recent data-caused credits
+decisions:
+  count_only_if: [named_estimator, evidence_document]
+grades:
+  business_case: [A, B]
+  upside_only: [C]
+  excluded: [D]

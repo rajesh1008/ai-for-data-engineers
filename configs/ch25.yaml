@@ -1,0 +1,19 @@
+# Assumptions used by the Chapter 25 lab (Westbrook fixture; every note, query, report, table and index synthetic)
+model_calls: none (no embedding model was run; vectors.embed_one is a hashed character n-gram stand-in, v1, and v1 plus a concept vocabulary, v2)
+notes: {function: make_notes, seed: 250, topics: 10, warehouses: 5, per_cell: 60, rows: 3000, wordings: "half the notes use the plain phrase for their topic, half one of three other wordings", detail: "a product (16) and a door (1 to 24) in each note"}
+judged_queries: {function: make_queries, rows: 100, per_cell: "one plain-wording query and one other-wording query", relevant: "the 60 notes of the query's cell (topic at warehouse), the fixture's stand-in for a person's judgement"}
+query_by_example: {function: similar_queries, seed: 256, rows: 200, note: "the note itself is dropped from the exact and approximate top ten"}
+reports: {function: make_reports, seed: 251, rows: 600, sentences_each: 4, grains: [report, pair, sentence], header: "warehouse and date repeated before every chunk"}
+models:
+  ngram-v1: {dim: 256, ngrams: [3, 4], salt: a, concepts: false}
+  ngram-v2: {dim: 384, ngrams: [3, 4, 5], salt: a, concepts: true, concept_weight: 2, concept_rule: "words (length over 3) found in exactly one topic's phrases map to that topic's concept token"}
+  ngram-v1b: {dim: 256, ngrams: [3, 4], salt: b, concepts: false, use: "same dimension as v1, different hashing: the silent mismatch"}
+  ngram-v1-d32: {dim: 32, ngrams: [3, 4], salt: a, concepts: false, use: "a candidate cut to 32 numbers"}
+indexes:
+  ivf: {lists: 32, seed: 253, kmeans_passes: 8, probes_tested: [1, 2, 4, 8, 16]}
+  hnsw: {M: 12, ef_construction: 60, seed: 252, neighbour_rule: "closest M found (the paper's heuristic is not used)", ef_tested: [12, 20, 40, 80]}
+  pq: {pieces: 16, centroids_per_piece: 256, seed: 254, bytes_per_vector: 16, rerank: 50}
+concentration: {function: concentration, seed: 255, points: 1000, queries: 50, dims: [2, 8, 32, 128, 512]}
+night: {source_rows: 3000, corrected: 90, deleted: 30, new: 60, erased_note: N0200, version: "sha256 over model id, chunker id and each row's key and text hash, 12 hex characters"}
+gate: {max_precision_drop: 0.02, recall_floor: 0.95, recall_measured_on: "the 100 judged queries (short phrases), against the exact top ten for the same queries", baseline: "v1, hnsw ef 40"}
+exercises: {bootstrap_seed: 257, resamples: 1000, subsets: "the first 100, 50 and 25 judged queries in fixture order (grouped by topic, not a random sample)", filter_warehouse: STL-07}

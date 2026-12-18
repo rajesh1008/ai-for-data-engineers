@@ -1,0 +1,18 @@
+# Assumptions used by the Chapter 8 lab (Westbrook, Harrow & Pike and Saltmarsh fixtures; every value synthetic)
+as_of: 2026-06-19 09:00 (Central)     # serving-plan review; also run as of 2026-06-11 09:00
+model_calls: none
+stores: [TMS replica, WMS databases, Billing system, Exception queue, CRM, EDW, Lakehouse, Document archive, Carrier APIs]
+copies: 28            # 14 tables; 8 have a lakehouse copy
+edw_copy: the copy Chapter 7's register assessed (readiness.tables()), fixes closed on the committed date
+lakehouse: loaded from the same nightly TMS extract (06:40) as the EDW, committed at 07:30 daily (worst-case content age 1,490 min); entitlement in Brightline's application
+tms_replica: lag 1 min; row security policy, contract and content check by Erik Lundgren on 2026-06-19
+need_minutes: {Q01: 15, Q02: 240, Q03: 1440, Q04: 1440, Q05: 1440, Q06: 60, Q07: 1440, Q08: 120, Q10: 1440, Q15: 1440}
+reference_tables: [customer_accounts, po_load_links]   # 1,440 min for any question
+estimated_arrival: registered 2026-06-12 by Kasia Dziedzic (EA-1: carrier's latest estimate as received by the TMS, with its time; at most 4 h old)
+cost: {budget_per_answer_usd: 0.05, price_per_tib_usd: 6.25, min_bytes: 10 MiB, lookup_usd: 0.0002, max_lookup_rows: 10000, join_rows: 1000, row_bytes: 48}
+q15: {rows: 2400000000, pellham_share: 0.031, aggregate_rows: 168, aggregate_available: 2026-09-30}
+carrier_api: {quota_per_day: 100000, active_loads: 38000, calls_per_answer: 1.3, cache_min: 15}   # quota: FedEx published default (R218) as a yardstick
+agent_role_is_owner: false   # Try It: true means the agent connects as the table owner, which PostgreSQL exempts from row security
+replay_2026_06_10: {answers: 12, edw_extract: "06:40", lake_copy: "07:30", replica_lag_min: 1}
+harrow: {as_of: 2026-06-19 09:00, max_age_h: 24, tables: 4}
+saltmarsh: {rows_per_year: 1900000, questions: 2, copies: 4}

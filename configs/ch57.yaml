@@ -1,0 +1,11 @@
+# Assumptions used by the Chapter 57 lab (Westbrook Logistics, 16 August 2029; no model, warehouse, billing API or vendor is called; no real firm, person or vendor is described; every stage threshold, quarterly cost pool, volume, quality rate, value pool and date below is assumed, not measured)
+model_calls: none (all roadmap gates, quarterly ledgers, scenarios and register line 77 are deterministic Python)
+sources_read: "2026-12-18 for this book (research/sources-ch57/ and research/sources-b13/S027_full.txt); the story is set on 16 August 2029 reviewing Q1 2028 to Q2 2029"
+reads_from: {earlier: "system56 (register56, 76 lines, head 368c242f30bb), gates37 (digest, entry_hash); none edited"}
+module: {roadmap57: "L0-L5 autonomy stages with promotion gates and rollback triggers; six quarters (2028-Q1 to 2029-Q2) of Product TCA, volume, adoption, quality, hard cash vs capacity released, base/downside/upside scenarios, one cancelled L4 option, gate evaluator and register line 77", lab: ch57, exercises: ch57_exercises}
+dates: {review: 2029-08-16, quarters: "2028-Q1 to 2029-Q2", cancelled_option: 2029-03-19}
+autonomy_levels: "L0 (baseline) to L4 (bounded high autonomy) with explicit gates; L5 (full autonomy) excluded by board policy (adapted from S027 / R1070)"
+value_separation: "cash_savings_usd and risk_reduction_usd count toward hard payback; capacity_released_usd is tracked separately and excluded from hard payback"
+seeds_used: "570 (roadmap57) in digest payload; no random draw"
+exercises: {"57.1": "Saltmarsh Freight: L4 gate refuses when observed-traffic match is 0.960 < 0.980", "57.2": "Harrow & Pike: omitting review labor understates Product TCA unit cost", "57.3": "Calder Mutual: severe stress scenario (0.65x benefit, 1.25x cost)", "57.4": "Penrose Cloud: refusal rate falling below L3 floor fails gate (silent over-automation)"}
+verified_vs_illustrative: {verified: "every stage threshold, TCA total, unit cost, cumulative hard/full net value, payback quarter, scenario ROI, gate evaluation and register line 77 hash in qa/ch57_lab_output.txt and qa/ch57_exercises_output.txt follows from the code and assumptions", illustrative: "section 5 of the lab (the cancelled autonomous_rate_renegotiation option) and the four exercise firm names are narrative"}
